@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { PrismaService } from 'src/prisma/prisma.service';
-import { CategoryDto, PatchOrderDto } from './category.dto';
+import { CategoryDto } from './category.dto';
 import { ErrorResponse } from 'src/common/response.dto';
 import { HttpStatus } from 'src/utils/response.status';
 import { CategoryCommonService } from './category.common.service';
@@ -235,23 +235,31 @@ export class CategoryService {
     }
   }
 
-  async patchOrder(dto: PatchOrderDto[], i18n: any): Promise<any> {
+  async patchOrder(dto: number[], i18n: any): Promise<any> {
     try {
-      const updatePromises = dto.map((item) =>
-        this.prisma.categories.update({
-          where: { id: Number(item.id) },
-          data: { order: item.order },
-        }),
+      const checkResults = await Promise.all(
+        dto.map(id => this.categoryCommonService.checkExistCategory(id))
       );
 
-      const results = await Promise.all(updatePromises);
-      if (!results) {
+      const invalidIndex = checkResults.findIndex(r => r === false);
+      if (invalidIndex !== -1) {
         throw new ErrorResponse({
-          message: i18n.t('category.update_children_failed'),
-          status: HttpStatus.BAD_REQUEST,
+          message: i18n.t('category.not_found') + ` id: ${dto[invalidIndex]}`,
+          status: HttpStatus.NOT_FOUND,
         });
       }
-      return [];
+
+      await Promise.all(
+        dto.map((id, index) =>
+          this.prisma.categories.update({
+            where: { id },
+            data: { order: index },
+          })
+        )
+      );
+
+      return true;
+
     } catch (error) {
       throw new ErrorResponse(error);
     }

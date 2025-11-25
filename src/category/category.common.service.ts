@@ -1,12 +1,16 @@
 import { Injectable } from '@nestjs/common';
 import { PrismaService } from 'src/prisma/prisma.service';
 import { CategoryDto } from './category.dto';
+import { ErrorResponse } from 'src/common/response.dto';
 
 @Injectable()
 export class CategoryCommonService {
     constructor(private readonly prisma: PrismaService) { }
 
     async checkExistCategory(id: number): Promise<boolean> {
+        if (id === undefined || id === null || isNaN(id)) {
+            return false;
+        }
         const existCategory = await this.prisma.categories.findUnique({
             where: { id },
             select: { id: true },
@@ -61,7 +65,7 @@ export class CategoryCommonService {
         for (let i = ancestors.length - 1; i >= 0; i--) {
             const node = {
                 ...ancestors[i],
-                children: tree ? [tree] : [], 
+                children: tree ? [tree] : [],
             };
             tree = node;
         }

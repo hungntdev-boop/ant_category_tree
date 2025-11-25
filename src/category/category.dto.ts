@@ -42,18 +42,3 @@ export class CategoryDto {
     @IsNumber()
     parent_id?: number | null;
 }
-
-export class PatchOrderDto {
-    @ApiProperty()
-    @IsString()
-    id: string;
-
-    @ApiProperty()
-    @IsNumber()
-    order: number;
-
-    @ApiProperty()
-    @IsOptional()
-    @IsString()
-    parent_id?: number;
-}

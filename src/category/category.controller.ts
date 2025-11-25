@@ -1,7 +1,7 @@
-import { Controller, Post, Body, Param, Query, Get, Patch, Delete } from '@nestjs/common';
+import { Controller, Post, Body, Param, Query, Get, Patch, Delete, UsePipes, ValidationPipe } from '@nestjs/common';
 import { CategoryService } from './category.service';
 import { SuccessResponse } from 'src/common/response.dto';
-import { CategoryDto, PatchOrderDto } from './category.dto';
+import { CategoryDto } from './category.dto';
 import { I18n, I18nContext } from 'nestjs-i18n';
 import { HttpStatus } from 'src/utils/response.status';
 
@@ -129,7 +129,7 @@ export class CategoryController {
     }
 
     // Chỉnh sửa thong tin category theo categoryId (bao gồm cả đổi vị trí của node - update parent_id)
-    @Patch(':categoryId')
+    @Patch('category/:categoryId')
     @ApiTags('Chỉnh sửa thong tin category theo categoryId (bao gồm cả đổi vị trí của node - update parent_id)')
     @ApiOperation({ summary: 'Update category info (including parent_id)' })
     @ApiParam({ name: 'categoryId', type: Number })
@@ -164,18 +164,24 @@ export class CategoryController {
     }
 
     // Chỉnh sửa order-thứ tự của các node cùng cấp
-    @Patch('order')
+    @Patch('order123')
     @ApiTags('Chỉnh sửa order-thứ tự của các node cùng cấp')
     @ApiOperation({ summary: 'Update ordering for nodes at same level' })
-    @ApiBody({ type: [PatchOrderDto] })
+    @ApiBody({
+        schema: {
+            type: 'array',
+            items: { type: 'number' }
+        }
+    })
+
     async patchOrder(
-        @Body() dto: PatchOrderDto[],
+        @Body() dto: number[],
         @I18n() i18n: I18nContext
-    ): Promise<SuccessResponse<PatchOrderDto[]>> {
+    ): Promise<SuccessResponse<any>> {
         await this.categoryService.patchOrder(dto, i18n);
         return new SuccessResponse({
             status: HttpStatus.OK,
-            message: i18n.t('category.patch_succes.order'),
+            message: i18n.t('category.patch_success.order'),
         });
     }
 }
