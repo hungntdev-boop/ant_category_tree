@@ -1,0 +1,25 @@
+{
+  "create_success": "Tạo danh mục thành công",
+  "update_success": "Cập nhật danh mục thành công",
+  "delete_success": "Xóa danh mục và danh mục con thành công",
+  "get_success": {
+    "tree": "Lấy toàn bộ cây thành công",
+    "root": "Lấy danh mục gốc thành công",
+    "ancestor": "Lấy tất cả danh mục tổ tiên thành công",
+    "descendant": "Lấy tất cả danh mục con cháu thành công",
+    "parent": "Lấy danh mục cha thành công",
+    "children": "Lấy các danh mục con thành công"
+  },
+  "post_success": {
+    "add_children": "Thêm các danh mục con thành công"
+  },
+  "patch_success": {
+    "patch_category": "Thay đổi thông tin danh mục thành công",
+    "order": "Thay đổi thứ tự order của các danh mục thành công"
+  },
+  "children_not_found": "Không tìm thấy danh mục con",
+  "parent_not_found": "Không tìm thấy danh mục cha",
+  "not_found": "Không tìm thấy danh mục",
+  "already_exists": "Danh mục đã tồn tại",
+  "update_children_failed": "Lỗi khi thêm các danh mục con"
+}

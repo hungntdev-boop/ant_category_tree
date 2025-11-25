@@ -1,0 +1,25 @@
+{
+  "create_success": "Category created successfully",
+  "update_success": "Category updated successfully",
+  "get_success": {
+    "tree": "Get full tree successfully",
+    "root": "Get root categories successfully",
+    "ancestor": "Get all ancestors successfully",
+    "descendant": "Get all descendants successfully",
+    "parent": "Get parent of this category successfully",
+    "children": "Get children category successfully"
+  },
+  "post_success": {
+    "add_children": "Add children to this category successfully"
+  },
+  "patch_success": {
+    "patch_category": "Patch this category successfully",
+    "order": "Patch order successfully"
+  },
+  "delete_success": "Category and children deleted successfully",
+  "children_not_found": "Children category not found",
+  "parent_not_found": "Parent category not found",
+  "not_found": "Category not found",
+  "already_exists": "Category already exists",
+  "update_children_failed": "Add children categories fail"
+}

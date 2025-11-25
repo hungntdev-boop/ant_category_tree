@@ -1,0 +1,24 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model Categories {
+  id          Int      @id @default(autoincrement())
+  name_vi     String
+  name_en     String
+  slug        String
+  order       Int
+  creator_id  String?
+  modifier_id String?
+  created_at  DateTime @default(now())
+  updated_at  DateTime @updatedAt
+
+  parent_id Int?
+  parent    Categories?  @relation("CategoryTree", fields: [parent_id], references: [id])
+  children  Categories[] @relation("CategoryTree")
+}
