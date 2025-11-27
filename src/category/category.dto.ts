@@ -42,3 +42,15 @@ export class CategoryDto {
     @IsNumber()
     parent_id?: number | null;
 }
+
+export class UpdateCategoryPosition {
+    @IsOptional()
+    @IsNumber()
+    parent_id: number | null;
+    
+    @IsNumber()
+    id: number;
+
+    @IsNumber()
+    order: number
+}

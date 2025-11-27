@@ -15,7 +15,9 @@
   },
   "patch_success": {
     "patch_category": "Thay đổi thông tin danh mục thành công",
-    "order": "Thay đổi thứ tự order của các danh mục thành công"
+    "order": "Thay đổi thứ tự order của các danh mục thành công",
+    "tree": "Thay đổi danh sách thư mục thành công",
+    "parent_cannot_be_itself": "Danh mục cha và con không thể là một"
   },
   "children_not_found": "Không tìm thấy danh mục con",
   "parent_not_found": "Không tìm thấy danh mục cha",

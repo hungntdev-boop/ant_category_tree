@@ -14,7 +14,9 @@
   },
   "patch_success": {
     "patch_category": "Patch this category successfully",
-    "order": "Patch order successfully"
+    "order": "Patch order successfully",
+    "tree": "Update list categories successfully",
+    "parent_cannot_be_itself": "Parent and child category cannot be the same"
   },
   "delete_success": "Category and children deleted successfully",
   "children_not_found": "Children category not found",

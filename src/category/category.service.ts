@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { PrismaService } from 'src/prisma/prisma.service';
-import { CategoryDto } from './category.dto';
+import { CategoryDto, UpdateCategoryPosition } from './category.dto';
 import { ErrorResponse } from 'src/common/response.dto';
 import { HttpStatus } from 'src/utils/response.status';
 import { CategoryCommonService } from './category.common.service';
@@ -259,6 +259,52 @@ export class CategoryService {
       );
 
       return true;
+
+    } catch (error) {
+      throw new ErrorResponse(error);
+    }
+  }
+
+  async updateCategoriesPosition(dto: UpdateCategoryPosition[], i18n: any): Promise<any> {
+    try {
+      const updatePromises = dto.map(async (item) => {
+        const { id, parent_id, order } = item;
+
+        const exists = await this.categoryCommonService.checkExistCategory(id);
+        if (!exists) {
+          throw new ErrorResponse({
+            message: `${i18n.t('category.not_found')}: ${id}`,
+            status: HttpStatus.NOT_FOUND,
+          });
+        }
+
+        if (typeof parent_id === 'number') {
+          const parentExists = await this.categoryCommonService.checkExistCategory(parent_id);
+          if (!parentExists) {
+            throw new ErrorResponse({
+              message: `${i18n.t('category.parent_not_found')}: ${parent_id}`,
+              status: HttpStatus.NOT_FOUND,
+            });
+          }
+
+          if (parent_id === id) {
+            throw new ErrorResponse({
+              message: i18n.t('category.parent_cannot_be_itself'),
+              status: HttpStatus.BAD_REQUEST,
+            });
+          }
+        }
+
+        return this.prisma.categories.update({
+          where: { id },
+          data: {
+            parent_id: parent_id ?? null,
+            order: order
+          },
+        });
+      });
+      const results = await Promise.all(updatePromises);
+      return results;
 
     } catch (error) {
       throw new ErrorResponse(error);

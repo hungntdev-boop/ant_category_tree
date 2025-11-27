@@ -1,7 +1,7 @@
 import { Controller, Post, Body, Param, Query, Get, Patch, Delete, UsePipes, ValidationPipe } from '@nestjs/common';
 import { CategoryService } from './category.service';
 import { SuccessResponse } from 'src/common/response.dto';
-import { CategoryDto } from './category.dto';
+import { CategoryDto, UpdateCategoryPosition } from './category.dto';
 import { I18n, I18nContext } from 'nestjs-i18n';
 import { HttpStatus } from 'src/utils/response.status';
 
@@ -183,5 +183,34 @@ export class CategoryController {
             status: HttpStatus.OK,
             message: i18n.t('category.patch_success.order'),
         });
+    }
+
+    @Patch('update-categories-position')
+    @ApiTags('Chỉnh sửa nhiều vị trí order cùng lúc')
+    @ApiOperation({ summary: 'Update categories position' })
+    @ApiBody({
+        isArray: true,
+        type: UpdateCategoryPosition,
+        description: 'List of category positions to update',
+        examples: {
+            sample: {
+                summary: 'Example payload',
+                value: [
+                    { id: 1, parent_id: null, order: 1 },
+                    { id: 2, parent_id: 1, order: 2 },
+                    { id: 3, parent_id: 1, order: 3 }
+                ]
+            }
+        }
+    })
+    async updateCategoriesPosition(
+        @Body() dto: UpdateCategoryPosition[],
+        @I18n() i18n: I18nContext
+    ): Promise<SuccessResponse<any>> {
+        await this.categoryService.updateCategoriesPosition(dto, i18n);
+        return new SuccessResponse({
+            status: HttpStatus.OK,
+            message: i18n.t('category.patch_success.tree'),
+        })
     }
 }
